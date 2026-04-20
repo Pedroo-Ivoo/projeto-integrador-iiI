@@ -22,6 +22,16 @@ def buscar_conta_por_id(id):
     except Exception as e:
         return {"error": str(e)}, 500
 
+# Função para listar contas por status (Pendente, Pago, Cancelado)   
+def listar_contas_por_status(status):
+    try:
+        status_busca = status.strip().lower()
+        contas = ContasReceber.query.filter_by(status=status_busca).all()
+        contas_dict = [c.to_dict() for c in contas]
+        return contas_dict, 200
+    except Exception as e:
+        return {"error": str(e)}, 500
+
 # Função para baixar uma conta (marcar como paga)
 def baixar_conta(id_conta):
     try:
@@ -46,7 +56,7 @@ def baixar_conta(id_conta):
             conta.juros = 0
             conta.dias_em_atraso = 0
         # Atualiza o status da conta para "Pago" e registra a data de pagamento    
-        conta.status = 'Pago'
+        conta.status = 'pago'
         conta.data_pagamento = hoje
         
         #Salva as alterações no banco de dados

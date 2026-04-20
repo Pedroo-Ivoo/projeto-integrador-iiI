@@ -33,10 +33,11 @@ def listar_produto_por_id(id):
     
 # Função para cadastrar um novo produto, com validação de campos e verificação de duplicidade
 def cadastro_produto(data):
-    descricao = data.get('descricao', "").strip()
+    descricao = data.get('descricao', "").title().strip()
     valor_unitario = data.get('valor', "")
     estoque = data.get('quantidade', "")
-
+    id_usuario = data.get('id_usuario', "").strip()
+    
     # Validação dos campos
     if not descricao:
         return {"error": "A descrição do produto é obrigatória."}, 400
@@ -53,7 +54,19 @@ def cadastro_produto(data):
         # Aqui você salvaria no banco
         novo_produto = Produto(descricao=descricao, valor_unitario=valor_unitario, estoque=estoque)
         db.session.add(novo_produto)
+        db.session.flush()  # Garante que o ID do produto seja gerado antes de criar o histórico
+        
+        novo_historico = HistoricoProduto(
+            data_movimento=datetime.now(),
+            historico="Saldo Inicial - Cadastro de Produto",
+            quantidade=novo_produto.estoque,
+            saldo=novo_produto.estoque,
+            id_usuario=id_usuario, 
+            id_produto=novo_produto.id
+        )
+        db.session.add(novo_historico)
         db.session.commit()
+        
         return {"mensagem": "Cadastro realizado!"}, 201
     except Exception as e:
         return {"error": str(e)}, 500
@@ -97,6 +110,32 @@ def atualizar_estoque(id, data):
             "saldo_atual": produto.estoque}, 200
     except ValueError:
         return {"error": "A quantidade informada deve ser um número inteiro."}, 400
+    except Exception as e:
+        db.session.rollback()
+        return {"error": str(e)}, 500
+
+def atualizar_valor_e_nome(id, data):
+    try:
+        id_produto = id
+        produto = Produto.query.get(id_produto)
+        if not produto:
+            return {"error": "Produto não encontrado"}, 404
+    
+        novo_valor = float(data.get('novo_valor', produto.valor_unitario))
+        if novo_valor < 0:
+            return {"error": "O novo valor deve ser um número positivo."}, 400
+        
+            
+        produto.descricao =  data.get('novo_nome', produto.descricao).title().strip()
+        produto.valor_unitario = novo_valor
+        db.session.add(produto)
+        db.session.commit()
+        
+        return {"message": "Produto atualizado com sucesso",
+            "novo_valor": produto.valor_unitario,
+            "novo_nome": produto.descricao}, 200
+    except ValueError:
+        return {"error": "O valor informado deve ser um número."}, 400
     except Exception as e:
         db.session.rollback()
         return {"error": str(e)}, 500

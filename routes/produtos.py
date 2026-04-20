@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from services.produtos_service import cadastro_produto, listar_produtos, atualizar_estoque, deletar_produto, reativar_produto, listar_produtos_inativos, listar_produto_por_id
+from services.produtos_service import cadastro_produto, listar_produtos, atualizar_estoque, deletar_produto, reativar_produto, listar_produtos_inativos, listar_produto_por_id, atualizar_valor_e_nome
 
 produtos_bp = Blueprint('produtos', __name__, url_prefix='/produtos')
 # Rotas para produtos, utilizando as funções do serviço de produtos para cada operação correspondente
@@ -24,7 +24,13 @@ def get_produto_por_id(id):
     resultado, status = listar_produto_por_id(id)
     return jsonify(resultado), status
 
-@produtos_bp.route('/<int:id>', methods=['PUT'])
+@produtos_bp.route('/atualizar/<int:id>', methods=['PUT'])
+def put_atualizar_produto(id):
+    dados = request.get_json()
+    resultado, status = atualizar_valor_e_nome(id, dados)
+    return jsonify(resultado), status
+
+@produtos_bp.route('estoque/<int:id>', methods=['PUT'])
 def put_produto(id):
     dados = request.get_json()
     resultado, status = atualizar_estoque(id, dados)

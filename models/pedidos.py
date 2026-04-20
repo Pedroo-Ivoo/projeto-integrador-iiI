@@ -9,7 +9,6 @@ class Pedido(db.Model):
     total_produto = db.Column(db.Float, nullable=False)
     total_pedido = db.Column(db.Float, nullable=False)
     status = db.Column(db.String(50), nullable=False)
-    ativo = db.Column(db.Boolean, default=True, nullable=False)
     
     id_usuario = db.Column(db.String(150), db.ForeignKey('usuario.id'), nullable=False)
     id_produto = db.Column(db.Integer, db.ForeignKey('produto.id'), nullable=False)
@@ -31,7 +30,6 @@ class Pedido(db.Model):
                 "total_produto": self.total_produto,
                 "total_pedido": self.total_pedido,
                 "status": self.status,
-                "ativo": self.ativo,
                 "id_usuario": self.id_usuario,
                 "id_produto": self.id_produto,
                 "id_cliente": self.id_cliente

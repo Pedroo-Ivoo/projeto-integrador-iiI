@@ -33,9 +33,9 @@ def listar_cliente_por_id(id):
     
 # Função para cadastrar um novo cliente, com validação de campos e verificação de duplicidade
 def cadastro_cliente(data):
-    nome = data.get('nome', "").strip()
-    documento = data.get('documento', "").strip()
-    endereco = data.get('endereco', "").strip()
+    nome = data.get('nome', "").title().strip()
+    documento = data.get('documento', "").strip().replace('.', '').replace('-', '')
+    endereco = data.get('endereco', "").title().strip()
     telefone = data.get('telefone', "").strip()
 
     # Validação dos campos
@@ -68,9 +68,9 @@ def atualizar_cliente(id, data):
         if not cliente:
             return {"error": "Cliente não encontrado"}, 404
         
-        cliente.nome = data.get('nome', cliente.nome).strip()
+        cliente.nome = data.get('nome', cliente.nome).title().strip()
         cliente.documento = data.get('documento', cliente.documento).strip()
-        cliente.endereco = data.get('endereco', cliente.endereco).strip()
+        cliente.endereco = data.get('endereco', cliente.endereco).title().strip()
         cliente.telefone = data.get('telefone', cliente.telefone).strip()
         
         db.session.commit()

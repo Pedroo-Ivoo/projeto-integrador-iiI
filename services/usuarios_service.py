@@ -33,8 +33,8 @@ def listar_usuario_por_id(id):
 def cadastra_usuario(data):
     id = data.get('id')
     usuario = data.get('usuario')
-    nome = data.get('nome')
-    email = data.get('email')
+    nome = data.get('nome').title().strip()
+    email = data.get('email').lower().strip()
     
     if not id:
         return {"error": "O campo 'id' é obrigatório."}, 400
@@ -68,8 +68,8 @@ def atualizar_usuario(id, data):
         
         
         usuario.usuario = data.get('usuario', usuario.usuario)
-        usuario.nome = data.get('nome', usuario.nome)
-        usuario.email = data.get('email', usuario.email)
+        usuario.nome = data.get('nome', usuario.nome).title().strip()
+        usuario.email = data.get('email', usuario.email).lower().strip()
         
         db.session.commit()
         
