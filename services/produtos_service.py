@@ -34,8 +34,8 @@ def listar_produto_por_id(id):
 # Função para cadastrar um novo produto, com validação de campos e verificação de duplicidade
 def cadastro_produto(data):
     descricao = data.get('descricao', "").title().strip()
-    valor_unitario = data.get('valor', "")
-    estoque = data.get('quantidade', "")
+    valor_unitario = data.get('valor_unitario', "")
+    estoque = data.get('estoque', "")
     id_usuario = data.get('id_usuario', "").strip()
     
     # Validação dos campos
@@ -45,6 +45,8 @@ def cadastro_produto(data):
         return {"error": "O valor unitário do produto é obrigatório."}, 400
     if not estoque:
         return {"error": "A quantidade em estoque do produto é obrigatória."}, 400
+    if valor_unitario < 0:
+        return {"error": "O valor unitário deve ser um número positivo."}, 400
     try:
         # Verifica se já existe produto com mesma descrição
         produto_existente = Produto.query.filter_by(descricao=descricao).first()
@@ -79,8 +81,8 @@ def atualizar_estoque(id, data):
         nova_quantidade = int(data.get('nova_quantidade', 0))
         #Dados para o histórico
         data_movimento=datetime.now()
-        historico = data.get('motivo', "Ajuste Manual")
-        id_usuario= data.get('id_usuario')
+        historico = data.get('historico', "Ajuste Manual")
+        id_usuario= data.get('id_usuario', "").strip()
         id_pedido=None
     
         produto = Produto.query.get(id_produto)

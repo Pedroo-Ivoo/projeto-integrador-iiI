@@ -40,7 +40,7 @@ def baixar_conta(id_conta):
         if not conta:
             return {"error": "Conta não encontrada"}, 404
         # Verifica se a conta já está paga
-        if conta.status == 'Pago':
+        if conta.status == 'pago':
             return {"message": "Conta já está paga"}, 400
         # Declara as do dia de hoje e a data de vencimento da conta
         hoje = datetime.now()

@@ -36,7 +36,7 @@ def cadastro_cliente(data):
     nome = data.get('nome', "").title().strip()
     documento = data.get('documento', "").strip().replace('.', '').replace('-', '')
     endereco = data.get('endereco', "").title().strip()
-    telefone = data.get('telefone', "").strip()
+    telefone = data.get('telefone', "").strip().replace('.', '').replace('-', '')
 
     # Validação dos campos
     if not nome:

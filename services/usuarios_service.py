@@ -31,10 +31,10 @@ def listar_usuario_por_id(id):
 
 #Função para cadastrar um novo usuário, com validação de campos e verificação de duplicidade
 def cadastra_usuario(data):
-    id = data.get('id')
-    usuario = data.get('usuario')
-    nome = data.get('nome').title().strip()
-    email = data.get('email').lower().strip()
+    id = data.get('id',"").strip()
+    usuario = data.get('usuario', "").lower().strip()
+    nome = data.get('nome', "").title().strip()
+    email = data.get('email',"").lower().strip()
     
     if not id:
         return {"error": "O campo 'id' é obrigatório."}, 400
@@ -67,7 +67,7 @@ def atualizar_usuario(id, data):
             return {"error": "Usuário não encontrado"}, 404
         
         
-        usuario.usuario = data.get('usuario', usuario.usuario)
+        usuario.usuario = data.get('usuario', usuario.usuario).strip()
         usuario.nome = data.get('nome', usuario.nome).title().strip()
         usuario.email = data.get('email', usuario.email).lower().strip()
         

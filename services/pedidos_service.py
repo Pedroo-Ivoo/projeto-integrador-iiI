@@ -14,8 +14,29 @@ def listar_pedidos():
         return pedidos_dict, 200
     except Exception as e:
         return {"error": str(e)}, 500
-    
-    # Função para cadastrar um pedido
+
+#Função para bucar pedidos por ID
+def buscar_pedido_por_id(id_pedido):
+    try:
+        pedido = Pedido.query.get(id_pedido)
+        if pedido:
+            return pedido.to_dict(), 200
+        else:
+            return {"error": "Pedido não encontrado."}, 404
+    except Exception as e:
+        return {"error": str(e)}, 500
+
+# Função para listar pedidos por cliente    
+def listar_pedidos_por_cliente(id_cliente):
+    try:
+        pedidos = Pedido.query.filter_by(id_cliente=id_cliente).all()
+        pedidos_dict = [p.to_dict() for p in pedidos]
+        return pedidos_dict, 200
+    except Exception as e:
+        return {"error": str(e)}, 500    
+
+
+# Função para cadastrar um pedido
 def cadastro_pedido(data):
     
     
@@ -24,9 +45,9 @@ def cadastro_pedido(data):
     desconto_produto = float(data.get('desconto_produto', 0))
     
     
-    id_usuario = data.get('id_usuario')
-    id_produto = data.get('id_produto')
-    id_cliente = data.get('id_cliente')
+    id_usuario = data.get('id_usuario', "").strip()
+    id_produto = data.get('id_produto',"")
+    id_cliente = data.get('id_cliente',"")
     status = data.get('status', 'pendente').lower().strip()  # Padrão para 'Pendente' se não for fornecido
     
     if not data_pedido:
